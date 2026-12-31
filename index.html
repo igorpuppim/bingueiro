@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bingueiro</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topo">
+    <h1>Bingueiro</h1>
+  </header>
+
+  <main id="app">
+    <!-- Tela inicial: nome + listagem -->
+    <section id="tela-inicio" class="tela" hidden>
+      <form id="form-nova" class="cartao">
+        <label for="nome">Seu nome</label>
+        <div class="linha-form">
+          <input id="nome" name="nome" type="text" maxlength="40" autocomplete="name" placeholder="Digite seu nome" required>
+          <button type="submit" class="botao primario">Gerar cartela</button>
+        </div>
+      </form>
+
+      <form id="form-faltando" class="cartao secundario">
+        <label for="pedra-faltando">Pedra faltando</label>
+        <div class="linha-form">
+          <input id="pedra-faltando" type="number" min="1" max="90" inputmode="numeric" placeholder="Número da pedra" required>
+          <button type="submit" class="botao">Informar</button>
+        </div>
+        <p id="faltando-msg" class="aviso" role="status"></p>
+        <p id="faltando-lista" class="vazio"></p>
+      </form>
+
+      <h2>Minhas cartelas</h2>
+      <p id="lista-vazia" class="vazio" hidden>Nenhuma cartela salva ainda. Gere a primeira acima.</p>
+      <ul id="lista-cartelas" class="lista"></ul>
+    </section>
+
+    <!-- Tela da cartela -->
+    <section id="tela-cartela" class="tela" hidden>
+      <div class="barra">
+        <button type="button" id="voltar" class="botao">&larr; Voltar para cartelas</button>
+        <span id="status" class="selo"></span>
+      </div>
+
+      <div class="cartao">
+        <p id="dono" class="dono"></p>
+        <table class="bingo" aria-label="Cartela de bingo">
+          <thead>
+            <tr><th>B</th><th>I</th><th>N</th><th>G</th><th>O</th></tr>
+          </thead>
+          <tbody id="grade"></tbody>
+        </table>
+        <p id="contagem" class="contagem"></p>
+      </div>
+
+      <button type="button" id="finalizar" class="botao perigo">Marcar cartela como finalizada</button>
+    </section>
+  </main>
+
+  <dialog id="dialogo">
+    <form method="dialog">
+      <p id="dialogo-texto"></p>
+      <div class="acoes">
+        <button value="nao" class="botao">Não</button>
+        <button value="sim" class="botao primario">Sim</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>

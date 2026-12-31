@@ -1,0 +1,165 @@
+:root {
+  --fundo: #f4efe6;
+  --papel: #fffdf8;
+  --tinta: #1f2a44;
+  --suave: #6b7280;
+  --borda: #d9d0c1;
+  --destaque: #d6453d;
+  --destaque-escuro: #a8322b;
+  --marcado: #f2c14e;
+  --ok: #2f7d5b;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--tinta);
+  background: var(--fundo);
+}
+
+* { box-sizing: border-box; }
+
+body { margin: 0; min-height: 100vh; }
+
+.topo {
+  background: var(--tinta);
+  color: var(--papel);
+  padding: 1rem;
+  text-align: center;
+}
+.topo h1 { margin: 0; font-size: 1.6rem; letter-spacing: 0.05em; }
+
+main { max-width: 34rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+
+h2 { font-size: 1.1rem; margin: 2rem 0 0.75rem; }
+
+.cartao {
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+label { display: block; font-weight: 600; margin-bottom: 0.5rem; }
+
+.linha-form { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.linha-form input { flex: 1 1 12rem; }
+
+input {
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+}
+
+.botao {
+  font: inherit;
+  font-weight: 600;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--borda);
+  background: var(--papel);
+  color: var(--tinta);
+  cursor: pointer;
+}
+.botao:hover { border-color: var(--tinta); }
+.botao.primario { background: var(--destaque); border-color: var(--destaque); color: #fff; }
+.botao.primario:hover { background: var(--destaque-escuro); }
+.botao.perigo { width: 100%; margin-top: 1rem; }
+.botao:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.lista { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+.lista a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1rem;
+  background: var(--papel);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  color: inherit;
+  text-decoration: none;
+}
+.lista a:hover { border-color: var(--tinta); }
+.lista .info strong { display: block; }
+.lista .info small { color: var(--suave); }
+
+.vazio { color: var(--suave); }
+
+.selo {
+  font-size: 0.8rem;
+  font-weight: 700;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background: #e7f3ec;
+  color: var(--ok);
+  white-space: nowrap;
+}
+.selo.finalizada { background: #eee; color: var(--suave); }
+
+.barra { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+
+.dono { margin: 0 0 0.75rem; font-weight: 600; text-align: center; }
+
+.bingo { width: 100%; border-collapse: separate; border-spacing: 6px; table-layout: fixed; }
+.bingo th {
+  background: var(--destaque);
+  color: #fff;
+  font-size: 1.4rem;
+  padding: 0.4rem 0;
+  border-radius: 8px;
+}
+.bingo td { padding: 0; }
+.bingo td button {
+  width: 100%;
+  aspect-ratio: 1;
+  font: inherit;
+  font-size: clamp(1rem, 5vw, 1.5rem);
+  font-weight: 700;
+  border: 2px solid var(--borda);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--tinta);
+  cursor: pointer;
+  position: relative;
+}
+.bingo td button[aria-pressed="true"] { background: var(--marcado); border-color: #c99a2e; }
+.bingo td button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 18%;
+  border: 3px solid var(--destaque);
+  border-radius: 50%;
+  opacity: 0.6;
+}
+.bingo td button:disabled { cursor: default; }
+.bingo td .livre {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  background: var(--tinta);
+  color: var(--papel);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.finalizada-grade .bingo td button { filter: grayscale(0.6); }
+
+.contagem { text-align: center; color: var(--suave); margin: 0.75rem 0 0; }
+
+dialog {
+  border: none;
+  border-radius: 12px;
+  padding: 1.25rem;
+  max-width: 20rem;
+  width: calc(100% - 2rem);
+}
+dialog::backdrop { background: rgba(31, 42, 68, 0.5); }
+dialog p { margin: 0 0 1rem; font-size: 1.05rem; }
+dialog .acoes { display: flex; justify-content: flex-end; gap: 0.5rem; }
+
+.cartao.secundario { margin-top: 1rem; }
+.aviso { margin: 0.5rem 0 0; font-weight: 600; }
+.aviso:empty { display: none; }
+#faltando-lista { margin: 0.5rem 0 0; font-size: 0.9rem; }
